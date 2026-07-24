@@ -394,6 +394,14 @@ img, svg { max-width: 100%; display: block; }
 .footer-links a { color: rgba(242, 245, 240, 0.6); transition: color .2s ease; }
 .footer-links a:hover { color: var(--lime); }
 .copyright { color: rgba(242, 245, 240, 0.45); font-size: 14px; }
+.footer-note {
+  max-width: 1100px; margin: 18px auto 0;
+  color: rgba(242, 245, 240, 0.38);
+  font-size: 12.5px; line-height: 1.6;
+}
+.footer-note a { color: rgba(242, 245, 240, 0.55); }
+.footer-note a:hover { color: var(--lime); }
+.footer-attribution { display: block; margin-top: 6px; color: rgba(242, 245, 240, 0.32); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
