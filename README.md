@@ -26,7 +26,6 @@ English (`/`) and German (`/de/`) versions share the same CSS, JS and screenshot
 ├── Dockerfile              # nginx image serving the static site
 ├── nginx.conf              # server block (gzip, caching, security headers)
 └── .github/workflows/
-    ├── pages.yml           # deploy to GitHub Pages
     └── docker.yml          # build & push a container image to GHCR
 ```
 
@@ -42,25 +41,18 @@ python -m http.server 8000
 
 ## Deploy
 
-The site is static, so any host works (GitHub Pages, Netlify, Cloudflare Pages, an
-S3 bucket). The included **GitHub Pages** workflow (`.github/workflows/pages.yml`)
-publishes the repo root on every push to `main` once Pages is enabled for the repo
-(Settings → Pages → Source: GitHub Actions).
-
-### Self-host with Docker
-
-`.github/workflows/docker.yml` builds a small nginx image and pushes it to the GitHub
-Container Registry (GHCR) on every push to `main` (and on `v*` tags). To run it on
-your own server:
+The site is released as a container image. On every push to `master` (and on `v*` tags), `.github/workflows/docker.yml`
+builds a small nginx image and pushes it to the GitHub Container Registry (GHCR). To
+run it on your own server:
 
 ```bash
 docker run -d --name easytrack-landing --restart unless-stopped \
-  -p 8080:80 ghcr.io/<owner>/<repo>:latest
+  -p 8080:80 ghcr.io/windowsaft/easytrack-landing:latest
 # then open http://<server>:8080
 ```
 
-`<owner>/<repo>` is your GitHub path (the workflow names the image automatically).
-Tags: `:latest` tracks `main`; a semver tag like `v1.2.3` also publishes `:1.2.3`
+The image is published at `ghcr.io/windowsaft/easytrack-landing` (the workflow names it
+automatically). Tags: `:latest` tracks `master`; a semver tag like `v1.2.3` also publishes `:1.2.3`
 and `:1.2`. If the package is private, `docker login ghcr.io` first. Multi-arch
 (amd64 + arm64) images are built, so it runs on a normal server or a Raspberry Pi.
 
@@ -70,6 +62,10 @@ To build and run locally without the registry:
 docker build -t easytrack-landing .
 docker run -d -p 8080:80 easytrack-landing
 ```
+
+The files are also plain static assets, so you can copy the folder to any static host
+(Netlify, Cloudflare Pages, an S3 bucket) by hand — the repo just doesn't ship a
+workflow for it.
 
 ## Design & behaviour
 

@@ -1,14 +1,14 @@
 # Builds the landing page into a container image and publishes it to the
 # GitHub Container Registry (GHCR), ready to `docker run` on your own server.
 #
-# Images land at: ghcr.io/<owner>/<repo>
-#   - :latest and :sha-xxxxxxx on every push to main
+# Images land at: ghcr.io/windowsaft/easytrack-landing
+#   - :latest and :sha-xxxxxxx on every push to master
 #   - :v1.2.3, :1.2 on a semver tag (e.g. `git tag v1.2.3 && git push --tags`)
 name: Build & publish Docker image
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     tags: ['v*']
   workflow_dispatch:
 
@@ -50,7 +50,7 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/master' }}
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=sha,format=short
