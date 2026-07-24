@@ -38,6 +38,7 @@
       <a href="#features">Features</a>
       <a href="#gallery">Screens</a>
       <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
       <a class="pill" href="#download">Coming soon</a>
     </div>
   </nav>
@@ -66,8 +67,8 @@
         </div>
         <div class="stat-divider" aria-hidden="true"></div>
         <div class="stat">
-          <div class="stat-num display">4.9★</div>
-          <div class="stat-label">App Store rating</div>
+          <div class="stat-num display">Free</div>
+          <div class="stat-label">No account needed</div>
         </div>
       </div>
     </div>
@@ -145,42 +146,10 @@
         <div class="feature-phone-col">
           <div class="phone phone-feature">
             <div class="phone-screen">
-              <!-- Screen 0: add food -->
-              <div class="f-screen is-active" data-fscreen="0">
-                <div class="fs-title display">Add food</div>
-                <div class="search-field">Search "grilled chicken"…</div>
-                <div class="food-list">
-                  <div class="food-row">
-                    <div class="thumb" aria-hidden="true"></div>
-                    <div class="food-meta"><div class="food-name">Grilled chicken</div><div class="food-sub">165 kcal · 31g protein</div></div>
-                    <div class="add-btn" aria-hidden="true">+</div>
-                  </div>
-                  <div class="food-row">
-                    <div class="thumb" aria-hidden="true"></div>
-                    <div class="food-meta"><div class="food-name">Brown rice</div><div class="food-sub">216 kcal · 45g carbs</div></div>
-                    <div class="add-btn" aria-hidden="true">+</div>
-                  </div>
-                  <div class="food-row">
-                    <div class="thumb" aria-hidden="true"></div>
-                    <div class="food-meta"><div class="food-name">Avocado</div><div class="food-sub">160 kcal · 15g fat</div></div>
-                    <div class="add-btn" aria-hidden="true">+</div>
-                  </div>
-                </div>
-              </div>
-              <!-- Screen 1: goals -->
-              <div class="f-screen" data-fscreen="1">
-                <div class="fs-title display">Your goal</div>
-                <div class="goal-card">
-                  <div class="goal-label">Daily target</div>
-                  <div class="goal-num display">2,000 <span>kcal</span></div>
-                  <div class="track track-dark"><div class="fill" style="width:74%;background:var(--lime)"></div></div>
-                </div>
-                <div class="toggle-list">
-                  <div class="toggle-row"><span>Lose weight</span><span class="toggle on" aria-hidden="true"><span class="knob"></span></span></div>
-                  <div class="toggle-row"><span>High protein</span><span class="toggle on" aria-hidden="true"><span class="knob"></span></span></div>
-                  <div class="toggle-row muted"><span>Reminders</span><span class="toggle" aria-hidden="true"><span class="knob"></span></span></div>
-                </div>
-              </div>
+              <!-- Screen 0: food search (real screenshot) -->
+              <div class="f-screen f-screen-shot is-active" data-fscreen="0" role="img" aria-label="EasyTrack food search" style="background-image:url('assets/screens/search.png')"></div>
+              <!-- Screen 1: goal / target calculator (real screenshot) -->
+              <div class="f-screen f-screen-shot" data-fscreen="1" role="img" aria-label="EasyTrack calorie target calculator" style="background-image:url('assets/screens/target-calculator.png')"></div>
               <!-- Screen 2: privacy -->
               <div class="f-screen f-screen-privacy" data-fscreen="2">
                 <div class="fs-title display">Privacy</div>
@@ -190,9 +159,9 @@
                     <span class="lock-shackle"></span>
                   </div>
                   <div class="privacy-title display">On-device only</div>
-                  <div class="privacy-text">Your diary is encrypted and never leaves this phone. No account required.</div>
+                  <div class="privacy-text">Your diary is stored only on this device and never leaves it. No account required.</div>
                   <div class="privacy-chips">
-                    <span class="chip">Encrypted</span>
+                    <span class="chip">On-device</span>
                     <span class="chip">0 trackers</span>
                   </div>
                 </div>
@@ -215,20 +184,20 @@
       <div class="gallery-sticky" data-gsticky>
         <div class="gallery-track" id="galleryTrack">
           <figure class="gcard">
-            <div class="phone phone-gallery"><div class="shot" data-shot="dashboard"><span>[ screenshot — dashboard ]</span></div></div>
+            <div class="phone phone-gallery"><div class="shot" data-shot="dashboard" role="img" aria-label="EasyTrack daily dashboard" style="background-image:url('assets/screens/home.png')"></div></div>
             <figcaption><div class="gcard-title display">Daily dashboard</div><div class="gcard-sub">See your whole day at a glance</div></figcaption>
           </figure>
           <figure class="gcard">
-            <div class="phone phone-gallery"><div class="shot" data-shot="search"><span>[ screenshot — search ]</span></div></div>
+            <div class="phone phone-gallery"><div class="shot" data-shot="search" role="img" aria-label="EasyTrack food search" style="background-image:url('assets/screens/search.png')"></div></div>
             <figcaption><div class="gcard-title display">Fast food search</div><div class="gcard-sub">Offline database, instant results</div></figcaption>
           </figure>
           <figure class="gcard">
-            <div class="phone phone-gallery"><div class="shot" data-shot="trends"><span>[ screenshot — trends ]</span></div></div>
+            <div class="phone phone-gallery"><div class="shot" data-shot="trends" role="img" aria-label="EasyTrack weekly trends" style="background-image:url('assets/screens/history.png')"></div></div>
             <figcaption><div class="gcard-title display">Weekly trends</div><div class="gcard-sub">Progress without the pressure</div></figcaption>
           </figure>
           <figure class="gcard">
-            <div class="phone phone-gallery"><div class="shot" data-shot="privacy"><span>[ screenshot — privacy ]</span></div></div>
-            <figcaption><div class="gcard-title display">Privacy controls</div><div class="gcard-sub">You own the keys, always</div></figcaption>
+            <div class="phone phone-gallery"><div class="shot" data-shot="recipe" role="img" aria-label="EasyTrack recipes" style="background-image:url('assets/screens/recipe.png')"></div></div>
+            <figcaption><div class="gcard-title display">Recipes</div><div class="gcard-sub">Build a meal once, log it any time</div></figcaption>
           </figure>
         </div>
       </div>
@@ -270,8 +239,39 @@
         <div class="stat-cap">Third-party trackers</div>
       </div>
       <div class="stat-item reveal" data-reveal style="--d:.2s">
-        <div class="stat-big display" data-count data-target="2" data-suffix="M+">0M+</div>
-        <div class="stat-cap">Meals logged privately</div>
+        <div class="stat-big display" data-count data-target="300" data-suffix="k+">0k+</div>
+        <div class="stat-cap">Foods available offline</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVACY, PRECISELY -->
+  <section id="privacy" class="privacy-section">
+    <div class="section-head">
+      <div class="eyebrow eyebrow-lime reveal" data-reveal>Privacy, precisely</div>
+      <h2 class="section-title section-title-dark display reveal" data-reveal style="--d:.08s">No fine print. Here's exactly how it works.</h2>
+    </div>
+    <div class="privacy-grid">
+      <div class="privacy-col reveal" data-reveal>
+        <div class="privacy-col-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+        </div>
+        <h3 class="privacy-col-title display">Your data stays put</h3>
+        <p class="privacy-col-body">Your diary, weights and targets live only on this device — never synced to a server. Export everything to a zip you control, any time.</p>
+      </div>
+      <div class="privacy-col reveal" data-reveal style="--d:.1s">
+        <div class="privacy-col-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></svg>
+        </div>
+        <h3 class="privacy-col-title display">Food lookups, explained</h3>
+        <p class="privacy-col-body">~300,000 foods are bundled for offline search. Only an unknown barcode or an explicit "search online" reaches Open Food Facts — public food data, cached locally, and never your personal log.</p>
+      </div>
+      <div class="privacy-col reveal" data-reveal style="--d:.2s">
+        <div class="privacy-col-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4-3 7.5-7 9-4-1.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3 class="privacy-col-title display">None of the usual</h3>
+        <p class="privacy-col-body">No account. No analytics. No third-party trackers. No ads. There's nothing to opt out of, because none of it is there.</p>
       </div>
     </div>
   </section>

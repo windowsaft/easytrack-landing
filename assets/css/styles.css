@@ -26,6 +26,7 @@
 
   /* Layout */
   --maxw: 1200px;
+  --nav-h: 68px;           /* fixed-nav height; pinned sections reserve this */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -140,7 +141,7 @@ img, svg { max-width: 100%; display: block; }
   min-height: 100vh;
   display: flex; align-items: center;
   gap: clamp(20px, 4vw, 60px);
-  padding: 120px clamp(20px, 6vw, 96px) 60px;
+  padding: calc(var(--nav-h) + 28px) clamp(20px, 6vw, 96px) 44px;
   overflow: hidden;
   background: radial-gradient(120% 90% at 80% 10%, var(--green-2) 0%, var(--green) 55%);
 }
@@ -157,18 +158,18 @@ img, svg { max-width: 100%; display: block; }
 .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
 .hero-title {
   font-weight: 700;
-  font-size: clamp(44px, 6.4vw, 92px);
+  font-size: clamp(40px, 5.4vw, 76px);
   line-height: 0.98; letter-spacing: -0.03em;
   color: var(--on-dark);
 }
 .hero-lead {
-  font-size: clamp(17px, 1.7vw, 21px);
+  font-size: clamp(16px, 1.5vw, 19px);
   line-height: 1.5;
   color: rgba(242, 245, 240, 0.72);
-  margin-top: 24px; max-width: 500px;
+  margin-top: 18px; max-width: 500px;
 }
-.hero-actions { display: flex; gap: 14px; margin-top: 38px; flex-wrap: wrap; }
-.hero-stats { display: flex; gap: 28px; margin-top: 44px; }
+.hero-actions { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; }
+.hero-stats { display: flex; gap: 28px; margin-top: 30px; }
 .stat-num { font-weight: 700; font-size: 26px; color: var(--on-dark); }
 .stat-label { font-size: 13px; color: rgba(242, 245, 240, 0.55); }
 .stat-divider { width: 1px; background: rgba(255, 255, 255, 0.14); }
@@ -198,10 +199,14 @@ img, svg { max-width: 100%; display: block; }
   overflow: hidden;
   position: relative;
 }
-.phone-hero { width: 296px; height: 610px; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.6); }
-.phone-feature { width: 290px; height: 600px; box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.35); }
-.phone-gallery { width: 300px; height: 620px; border-radius: 44px; padding: 10px; }
-.phone-gallery .shot { border-radius: 34px; }
+.phone-hero { width: 268px; height: 556px; box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.6); }
+/* Pinned phones are kept short enough that the whole card (phone + caption)
+   clears the fixed nav even on ~650px-tall laptop viewports. */
+.phone-feature { width: 254px; height: 520px; box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.35); }
+/* Sized to the screenshot's 1080:2424 ratio (inner 212x472) so `cover`
+   doesn't crop the device status bar. */
+.phone-gallery { width: 232px; height: 494px; border-radius: 40px; padding: 10px; }
+.phone-gallery .shot { border-radius: 30px; }
 
 /* ---------- Dashboard mockup ---------- */
 .dash { padding: 26px 22px; }
@@ -253,16 +258,19 @@ img, svg { max-width: 100%; display: block; }
   position: sticky; top: 0; height: 100vh;
   display: flex; align-items: center;
   gap: clamp(30px, 6vw, 100px);
-  padding: 0 clamp(20px, 7vw, 120px);
+  /* top padding keeps the pinned phone/text clear of the fixed nav */
+  padding: var(--nav-h) clamp(20px, 7vw, 120px) 32px;
   max-width: 1400px; margin: 0 auto;
 }
 .feature-text-col { flex: 1; position: relative; }
+/* Only the active step is shown; the others are fully hidden rather than
+   ghosted at 0.25 opacity (which stacked them on top of each other). */
 .f-text {
   transition: opacity .5s ease, transform .5s ease;
-  opacity: 0.25; transform: translateY(6px);
+  opacity: 0; transform: translateY(6px); pointer-events: none;
 }
 .f-text:not(:first-child) { position: absolute; top: 0; left: 0; right: 0; }
-.f-text.is-active { opacity: 1; transform: none; }
+.f-text.is-active { opacity: 1; transform: none; pointer-events: auto; }
 .f-step { font-weight: 700; font-size: 15px; color: var(--emerald); margin-bottom: 8px; }
 .f-title {
   font-weight: 700;
@@ -279,6 +287,12 @@ img, svg { max-width: 100%; display: block; }
   padding: 26px 20px;
 }
 .f-screen.is-active { opacity: 1; }
+/* A feature screen backed by a real screenshot fills the whole phone screen. */
+.f-screen-shot {
+  padding: 0;
+  background-size: cover;
+  background-position: top center;
+}
 .fs-title { font-weight: 700; font-size: 20px; color: var(--ink); margin-bottom: 4px; }
 
 /* add-food screen */
@@ -350,13 +364,25 @@ img, svg { max-width: 100%; display: block; }
 }
 
 /* ---------- Gallery ---------- */
-.gallery { background: var(--green); color: var(--on-dark); overflow: hidden; }
+/* NB: no `overflow` here on purpose. An `overflow` value other than `visible`
+   turns this into a scroll container and breaks `position: sticky` on the
+   nested `.gallery-sticky` (the pin would release and the cards scroll off
+   vertically). Horizontal overflow of the track is clipped on
+   `.gallery-sticky` instead, with `body { overflow-x: hidden }` as a backstop. */
+.gallery { background: var(--green); color: var(--on-dark); }
 .gallery-head { text-align: left; padding: 110px clamp(20px, 5vw, 64px) 10px; }
 .gallery-head .section-title { margin-inline: 0; max-width: 760px; }
-.gallery-pin { height: 250vh; position: relative; }
-.gallery-sticky { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden; }
-.gallery-track { display: flex; gap: 32px; padding: 0 clamp(20px, 10vw, 180px); will-change: transform; }
-.gcard { flex: 0 0 auto; width: 300px; }
+.gallery-pin { height: 150vh; position: relative; }
+/* top padding clears the fixed nav; bottom padding gives the captions room
+   before the frame edge. align-items:center centres the row in what's left. */
+.gallery-sticky {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; align-items: center;
+  padding: var(--nav-h) 0 44px;
+  overflow: hidden;
+}
+.gallery-track { display: flex; align-items: flex-start; gap: 32px; padding: 0 clamp(20px, 6vw, 96px); will-change: transform; }
+.gcard { flex: 0 0 auto; width: 232px; }
 .shot {
   width: 100%; height: 100%; border-radius: 34px;
   background: repeating-linear-gradient(45deg, #123d27, #123d27 10px, #15462d 10px, #15462d 20px);
@@ -365,7 +391,7 @@ img, svg { max-width: 100%; display: block; }
 }
 .shot span { font-family: monospace; font-size: 12px; color: rgba(182, 232, 79, 0.85); }
 .shot[style*="url"] span { display: none; }
-.gcard-title { margin-top: 18px; font-weight: 600; font-size: 18px; }
+.gcard-title { margin-top: 14px; font-weight: 600; font-size: 17px; }
 .gcard-sub { color: rgba(242, 245, 240, 0.6); font-size: 14px; margin-top: 4px; }
 
 /* ---------- How it works ---------- */
@@ -379,6 +405,29 @@ img, svg { max-width: 100%; display: block; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; max-width: 1100px; margin: 70px auto 0; text-align: center; }
 .stat-big { font-weight: 700; font-size: clamp(40px, 5vw, 64px); color: var(--green); letter-spacing: -0.02em; }
 .stat-cap { color: var(--ink-muted); font-size: 15px; margin-top: 4px; }
+
+/* ---------- Privacy, precisely ---------- */
+.privacy-section { background: var(--green); color: var(--on-dark); padding: 0 clamp(20px, 5vw, 64px) 110px; }
+.privacy-section .section-head { padding-bottom: 50px; }
+.privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px; max-width: 1100px; margin: 0 auto;
+}
+.privacy-col {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px; padding: 30px;
+}
+.privacy-col-icon {
+  width: 46px; height: 46px; border-radius: 13px;
+  background: rgba(182, 232, 79, 0.12); color: var(--lime);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+}
+.privacy-col-icon svg { width: 24px; height: 24px; }
+.privacy-col-title { font-weight: 700; font-size: 19px; color: var(--on-dark); margin-bottom: 10px; }
+.privacy-col-body { font-size: 15px; line-height: 1.55; color: rgba(242, 245, 240, 0.7); }
 
 /* ---------- CTA / footer ---------- */
 .cta {
