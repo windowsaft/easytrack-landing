@@ -6,6 +6,7 @@ FROM nginx:1.27-alpine
 
 # Only the files the site actually needs (keeps the image tiny and clean).
 COPY index.html   /usr/share/nginx/html/index.html
+COPY favicon.ico  /usr/share/nginx/html/favicon.ico
 COPY de/          /usr/share/nginx/html/de/
 COPY assets/      /usr/share/nginx/html/assets/
 

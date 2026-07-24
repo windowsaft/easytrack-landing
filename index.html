@@ -25,13 +25,45 @@
   <meta name="twitter:description" content="A privacy-focused calorie tracker. Your goals. Your data. Your phone.">
   <meta name="twitter:image" content="https://easytrack.d-nn.is/assets/og-image.png">
 
-  <!-- Language alternates -->
-  <link rel="alternate" hreflang="en" href="./">
-  <link rel="alternate" hreflang="de" href="de/">
-  <link rel="alternate" hreflang="x-default" href="./">
+  <!-- Canonical + language alternates -->
+  <link rel="canonical" href="https://easytrack.d-nn.is/">
+  <link rel="alternate" hreflang="en" href="https://easytrack.d-nn.is/">
+  <link rel="alternate" hreflang="de" href="https://easytrack.d-nn.is/de/">
+  <link rel="alternate" hreflang="x-default" href="https://easytrack.d-nn.is/">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/favicon.svg">
+  <!-- Icons + PWA manifest -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/site.webmanifest">
+  <!-- <meta name="twitter:site" content="@easytrack"> add once EasyTrack has an X/Twitter account -->
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://easytrack.d-nn.is/#website",
+        "url": "https://easytrack.d-nn.is/",
+        "name": "EasyTrack",
+        "description": "A fast, private calorie tracker. Every meal stays on your phone — no cloud, no accounts, no data mining.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "EasyTrack",
+        "url": "https://easytrack.d-nn.is/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "iOS, Android",
+        "description": "A fast, private calorie tracker. Every meal stays on your phone — no cloud, no accounts, no data mining."
+      }
+    ]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
