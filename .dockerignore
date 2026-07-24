@@ -1,0 +1,8 @@
+# Keep the build context (and image) limited to the site itself.
+.git
+.github
+.gitignore
+tools
+README.md
+Dockerfile
+.dockerignore
