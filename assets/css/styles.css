@@ -419,8 +419,70 @@ img, svg { max-width: 100%; display: block; }
 @media (max-width: 640px) {
   .nav-links a:not(.pill) { display: none; }
   .nav { padding: 14px 20px; }
-  /* Pinned sections rely on tall spacers; keep them a touch shorter on phones. */
-  .feature-pin { height: 300vh; }
+}
+
+/* ---------- Mobile: release the scroll-jacked pins ----------
+   The Features and Gallery sections pin to 100vh and hold fixed-size phone
+   mockups (520px / 494px tall). On a phone that overflows the visible
+   viewport and clips the frames and captions. Below 760px we release both
+   pins and lay them out as ordinary, fully-visible content: Features as a
+   stacked list (the swapping phone is dropped — those same screens appear in
+   the hero and gallery), Gallery as a native horizontal swipe with snap. */
+@media (max-width: 760px) {
+  .section-head { padding-top: 64px; }
+  .cta { padding-top: 80px; }
+
+  /* Features — unpin, show every step, drop the phone column. */
+  .feature-pin { height: auto; }
+  .feature-sticky {
+    position: static;
+    height: auto;
+    display: block;
+    padding: 4px clamp(20px, 6vw, 40px) 24px;
+  }
+  .feature-text-col { text-align: left; }
+  .f-text,
+  .f-text:not(:first-child) {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .f-text + .f-text {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+  }
+  .f-body { margin-inline: 0; max-width: none; }
+  .feature-phone-col { display: none; }
+
+  /* Gallery — unpin and let the card row scroll horizontally by swipe.
+     `transform: none !important` neutralises the JS scroll-jack transform. */
+  .gallery-head { padding-top: 72px; }
+  .gallery-pin { height: auto; }
+  /* display:block + overflow-y:hidden avoids the CSS quirk where an axis set
+     to `visible` next to an `auto` axis is forced to `auto` (which clipped the
+     card tops). No scroll-snap: it repositioned the last card on the flick to
+     the end and fought the trailing gutter — a plain free swipe is predictable. */
+  .gallery-sticky {
+    position: static;
+    height: auto;
+    display: block;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 0 16px;
+    -webkit-overflow-scrolling: touch;
+  }
+  /* The track must shrink-wrap its cards (`width: max-content`) so its box is
+     as wide as the whole row. Left pinned to the viewport width, the cards
+     overflow to the right and the track's trailing padding is dropped from the
+     scrollable area, leaving the last card flush. With max-content, both left
+     and right gutters are inside the track box and scroll into view. */
+  .gallery-track {
+    transform: none !important;
+    width: max-content;
+    padding-inline: clamp(20px, 6vw, 40px);
+  }
 }
 
 /* ---------- Reduced motion ---------- */

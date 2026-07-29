@@ -96,8 +96,15 @@
     const vh = window.innerHeight;
 
     if (heroPhone) {
-      const y = Math.min(window.scrollY * 0.08, 70);
-      heroPhone.style.transform = 'translateY(' + y + 'px)';
+      // Parallax only on wide screens. On phones the hero is a column with
+      // little slack, and nudging the phone down pushes its bottom past the
+      // hero's clipped (overflow:hidden) green edge.
+      if (window.innerWidth > 760) {
+        const y = Math.min(window.scrollY * 0.08, 70);
+        heroPhone.style.transform = 'translateY(' + y + 'px)';
+      } else if (heroPhone.style.transform) {
+        heroPhone.style.transform = '';
+      }
     }
 
     if (featurePin && screens.length) {
