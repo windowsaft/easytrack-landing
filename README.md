@@ -1,93 +1,48 @@
 # EasyTrack — Landing Page
 
-Marketing landing page for **EasyTrack**, a privacy-focused calorie tracker for iOS
-and Android. A single scrolling page: hero, scroll-pinned feature walkthrough, a
-horizontally-scrolling screenshot gallery, a "how it works" section with count-up
-stats, and a download call-to-action.
+Marketing site for [EasyTrack](https://github.com/windowsaft/easytrack), a privacy-focused
+calorie tracker. One scrolling page — hero, pinned feature walkthrough, screenshot gallery,
+"how it works" and a download call-to-action — built as a dependency-free static site:
+plain HTML, CSS and vanilla JS, no framework and no build step.
 
-Built as a **dependency-free static site** — plain HTML, CSS and vanilla JS. No build
-step, no framework, no tracking. It deploys by copying the files to any static host.
-English (`/`) and German (`/de/`) versions share the same CSS, JS and screenshots.
+## Languages
 
-## Structure
+- **English is the default**, served at `/` (`index.html`).
+- **German** is served at `/de/` (`de/index.html`) — same layout, CSS and JS, translated copy.
+- Screenshots use the same suffix convention as the wiki: **base `X.png` is English,
+  `X.de.png` is German**. There is no i18n plugin here, so `de/index.html` references the
+  `.de.png` files explicitly.
+- An EN/DE switch sits in the nav.
 
-```
-.
-├── index.html              # the page (English)
-├── de/index.html           # the page (German) — same layout, translated copy
-├── assets/
-│   ├── css/styles.css      # design tokens + component styles
-│   ├── js/main.js          # reveals, count-up, scroll pins, parallax
-│   ├── screens/*.png       # real app screenshots (hero, features, gallery)
-│   ├── favicon.svg         # the ring mark
-│   └── og-image.png        # social-share card (regenerate via tools/)
-├── tools/
-│   └── make_og_image.py    # renders assets/og-image.png (Pillow)
-├── Dockerfile              # nginx image serving the static site
-├── nginx.conf              # server block (gzip, caching, security headers)
-└── .github/workflows/
-    └── docker.yml          # build & push a container image to GHCR
-```
-
-## Develop
-
-No tooling required. Open `index.html` in a browser, or serve the folder so the
-scroll observers and relative asset paths behave exactly as in production:
+## View locally
 
 ```bash
 python -m http.server 8000
-# then open http://localhost:8000
 ```
 
-## Deploy
+Then open `http://localhost:8000/`. Serve the folder rather than opening `index.html`
+directly, so the scroll observers and relative asset paths behave as they do in production.
 
-The site is released as a container image. On every push to `master` (and on `v*` tags), `.github/workflows/docker.yml`
-builds a small nginx image and pushes it to the GitHub Container Registry (GHCR). To
-run it on your own server:
+## Layout
+
+- `index.html`, `de/index.html` — the page in each language.
+- `assets/css/styles.css` — design tokens and component styles.
+- `assets/js/main.js` — reveals, count-up stats, scroll pins and parallax; all of it is
+  disabled under `prefers-reduced-motion`, which falls back to a static layout.
+- `assets/screens/` — app screenshots, kept in sync with the wiki repo.
+- `tools/make_og_image.py` — regenerates `assets/og-image.png`.
+- `Dockerfile`, `nginx.conf` — the nginx image that serves the site.
+
+## Deployment
+
+A push to `master` builds a multi-arch Docker image (`.github/workflows/docker.yml`) and
+pushes it to the GitHub Container Registry as `ghcr.io/windowsaft/easytrack-landing:latest`
+(a `v*` tag also publishes the matching semver tags).
 
 ```bash
-docker run -d --name easytrack-landing --restart unless-stopped \
-  -p 8080:80 ghcr.io/windowsaft/easytrack-landing:latest
-# then open http://<server>:8080
+docker run -d -p 8080:80 ghcr.io/windowsaft/easytrack-landing:latest
 ```
 
-The image is published at `ghcr.io/windowsaft/easytrack-landing` (the workflow names it
-automatically). Tags: `:latest` tracks `master`; a semver tag like `v1.2.3` also publishes `:1.2.3`
-and `:1.2`. If the package is private, `docker login ghcr.io` first. Multi-arch
-(amd64 + arm64) images are built, so it runs on a normal server or a Raspberry Pi.
+## License
 
-To build and run locally without the registry:
-
-```bash
-docker build -t easytrack-landing .
-docker run -d -p 8080:80 easytrack-landing
-```
-
-The files are also plain static assets, so you can copy the folder to any static host
-(Netlify, Cloudflare Pages, an S3 bucket) by hand — the repo just doesn't ship a
-workflow for it.
-
-## Design & behaviour
-
-- **Palette**: deep green `#0e3b23`, lime `#b6e84f`, emerald `#17b364`, light bg
-  `#f6f7f4`. Type: Space Grotesk (display) + Instrument Sans (body), via Google Fonts.
-- **Scroll effects**: entrance reveals and count-up stats use `IntersectionObserver`;
-  the Features and Gallery pins and the hero parallax are driven by a single
-  `requestAnimationFrame`-throttled scroll handler. All of this is **disabled under
-  `prefers-reduced-motion`**, which falls back to a clean static layout.
-- **Responsive**: the hero and feature columns stack on narrow screens; the nav text
-  links collapse under 640px, leaving the logo and the CTA.
-
-## To swap when the app ships
-
-- **Store buttons** — the App Store / Google Play buttons currently render as
-  non-clickable "Coming soon" chips (`.store-btn.is-soon` with a `.store-soon` badge).
-  When the app is live, turn each back into an `<a href="…">` pointing at the real
-  listing, drop the `is-soon` class and the `Soon`/`Bald` badge, and revert the
-  labels ("Download on the / Get it on"). The nav/hero "Coming soon" CTAs can then
-  link to the stores too.
-- **Footer links** — Privacy links to the on-page privacy section; Support / Terms
-  still point to `#`, and the Wiki link is commented out until the wiki is ready.
-  Fill in real URLs (both `index.html` and `de/index.html`).
-
-© 2026 EasyTrack.
+GPL-3.0, like the app.
